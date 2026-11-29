@@ -1,8 +1,5 @@
 import { Button, Field, Input, Textarea, VStack } from "@chakra-ui/react";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { useForm } from "@tanstack/react-form";
-import { useTheme } from "next-themes";
-import { useState } from "react";
 import { z } from "zod";
 
 import { useContactMutation } from "@/api/contact";
@@ -18,42 +15,24 @@ const emailSchema = z
 const messageSchema = z.string().trim().min(1, "Please enter a message.");
 
 export const Contact = () => {
-  const { resolvedTheme } = useTheme();
-  const [captchaToken, setCaptchaToken] = useState("");
-  const [captchaError, setCaptchaError] = useState("");
-  const [captchaWidgetKey, setCaptchaWidgetKey] = useState(0);
   const contactMutation = useContactMutation();
-
   const form = useForm({
     defaultValues: {
       email: "",
       message: "",
     },
     onSubmit: ({ value }) => {
-      if (!captchaToken) {
-        setCaptchaError("Please complete the captcha.");
-        return;
-      }
-
-      setCaptchaError("");
-      contactMutation.mutate(
-        { ...value, captchaToken },
-        {
-          onSettled: () => {
-            setCaptchaToken("");
-            setCaptchaWidgetKey((key) => key + 1);
-          },
-          onSuccess: () => {
-            form.reset();
-            toaster.create({
-              description:
-                "thank you for reaching out. i'll get back to you soon.",
-              title: "message sent",
-              type: "success",
-            });
-          },
+      contactMutation.mutate(value, {
+        onSuccess: () => {
+          form.reset();
+          toaster.create({
+            description:
+              "thank you for reaching out. i'll get back to you soon.",
+            title: "message sent",
+            type: "success",
+          });
         },
-      );
+      });
     },
   });
 
@@ -95,14 +74,8 @@ export const Contact = () => {
                     name={field.name}
                     onBlur={field.handleBlur}
                     onChange={(event) => {
-                      const email = event.target.value;
                       contactMutation.reset();
-                      if (!email.trim() || !form.state.values.message.trim()) {
-                        setCaptchaToken("");
-                        setCaptchaError("");
-                        setCaptchaWidgetKey((key) => key + 1);
-                      }
-                      field.handleChange(email);
+                      field.handleChange(event.target.value);
                     }}
                     placeholder="john.doe@example.com"
                     type="email"
@@ -137,14 +110,8 @@ export const Contact = () => {
                     name={field.name}
                     onBlur={field.handleBlur}
                     onChange={(event) => {
-                      const message = event.target.value;
                       contactMutation.reset();
-                      if (!message.trim() || !form.state.values.email.trim()) {
-                        setCaptchaToken("");
-                        setCaptchaError("");
-                        setCaptchaWidgetKey((key) => key + 1);
-                      }
-                      field.handleChange(message);
+                      field.handleChange(event.target.value);
                     }}
                     placeholder="your message here..."
                     rows={4}
@@ -158,52 +125,21 @@ export const Contact = () => {
                 </Field.Root>
               )}
             </form.Field>
-            <form.Subscribe
-              selector={(state) =>
-                Boolean(
-                  state.values.email.trim() && state.values.message.trim(),
-                )
-              }
-            >
-              {(showCaptcha) =>
-                showCaptcha && (
-                  <HCaptcha
-                    key={captchaWidgetKey}
-                    onError={() => {
-                      setCaptchaToken("");
-                      setCaptchaError(
-                        "Captcha verification failed. Please try again.",
-                      );
-                    }}
-                    onExpire={() => setCaptchaToken("")}
-                    onVerify={(token) => {
-                      setCaptchaToken(token);
-                      setCaptchaError("");
-                    }}
-                    reCaptchaCompat={false}
-                    sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
-                    theme={resolvedTheme === "dark" ? "dark" : "light"}
-                  />
-                )
-              }
+            <form.Subscribe selector={(state) => state.isSubmitting}>
+              {(isSubmitting) => (
+                <Button
+                  disabled={isSubmitting || contactMutation.isPending}
+                  fontSize="sm"
+                  loading={contactMutation.isPending}
+                  size="lg"
+                  type="submit"
+                  variant="subtle"
+                  w="100%"
+                >
+                  send
+                </Button>
+              )}
             </form.Subscribe>
-            {captchaError && (
-              <Field.Root invalid>
-                <Field.ErrorText>{captchaError}</Field.ErrorText>
-              </Field.Root>
-            )}
-            <Button
-              disabled={contactMutation.isPending}
-              fontSize="sm"
-              loading={contactMutation.isPending}
-              onClick={() => void form.handleSubmit()}
-              size="lg"
-              type="button"
-              variant="subtle"
-              w="100%"
-            >
-              send
-            </Button>
             {contactMutation.isError && (
               <Field.Root invalid>
                 <Field.ErrorText>
