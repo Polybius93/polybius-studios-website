@@ -15,7 +15,7 @@ const submitContactMessage = async (
     message: formData.message.trim(),
   });
 
-  await axios.post("/", requestData.toString(), {
+  await axios.post("/__forms.html", requestData.toString(), {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
 };
