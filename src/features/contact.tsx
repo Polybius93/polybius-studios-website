@@ -41,6 +41,9 @@ export const Contact = () => {
       <SectionHeader align="right" title="contact" />
       <VStack align="flex-start" gap="4" w="100%">
         <form
+          action="/__forms.html"
+          method="post"
+          name="contact"
           onSubmit={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -48,6 +51,7 @@ export const Contact = () => {
           }}
           style={{ width: "100%" }}
         >
+          <input name="form-name" type="hidden" value="contact" />
           <VStack align="stretch" gap="4" w={{ base: "100%", md: "75%" }}>
             <form.Field
               name="email"
