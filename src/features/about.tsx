@@ -1,4 +1,4 @@
-import { Text, VStack } from "@chakra-ui/react";
+import { Image, Text, VStack } from "@chakra-ui/react";
 
 import { SectionContainer } from "@/components/section-container";
 import { SectionHeader } from "@/components/section-header";
@@ -12,7 +12,10 @@ export const About = () => {
           {ABOUT_DESCRIPTION}
         </Text>
       </VStack>
-      <SectionHeader title="about" />
+      <VStack align="flex-end" gap="8" w="100%">
+        <Image alt="portrait" maxW="400px" src="/image.PNG" w="100%" />
+        <SectionHeader align="left" title="about" />
+      </VStack>
     </SectionContainer>
   );
 };
