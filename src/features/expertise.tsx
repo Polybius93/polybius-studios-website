@@ -8,11 +8,12 @@ export const Expertise = () => {
   return (
     <SectionContainer id="expertise">
       <Grid
+        columnGap="8"
         fontFamily="DOS"
         fontSize="md"
-        gap="4"
         justifySelf="flex-end"
-        templateColumns="repeat(2, 1fr)"
+        rowGap="2"
+        templateColumns="repeat(3, 1fr)"
       >
         {EXPERTISE_COLLECTION.map((tech) => (
           <Text key={tech} textAlign="right">
