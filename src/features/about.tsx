@@ -8,7 +8,7 @@ export const About = () => {
   return (
     <SectionContainer id="about">
       <VStack align="flex-end" gap="8" w="100%">
-        <Text fontSize="sm" textAlign="right" w={{ base: "100%", md: "75%" }}>
+        <Text whiteSpace="pre-line" fontSize="sm" textAlign="right" w={{ base: "100%", md: "75%" }}>
           {ABOUT_DESCRIPTION}
         </Text>
       </VStack>
