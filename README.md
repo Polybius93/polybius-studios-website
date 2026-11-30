@@ -1,76 +1,93 @@
-# React + TypeScript + Vite
+# Polybius Studios Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The personal website of Puskas Adam Daniel, also known as Polybius Studios.
 
-Currently, two official plugins are available:
+The site presents an introduction, work experience, technical expertise, and a contact form in a responsive single-page layout. It includes system-aware light and dark themes, smooth section navigation, and theme-responsive social links.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting Started
 
-## React Compiler
+### Prerequisites
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Node.js 26 or later
+- npm
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+### Installation
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm run dev
 ```
+
+Vite opens the local development server in your default browser.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The compiled site is written to `dist/`.
+
+To build and run a local preview:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Scripts
+
+| Command                  | Description                                            |
+| ------------------------ | ------------------------------------------------------ |
+| `npm run dev`            | Start the Vite development server                      |
+| `npm run build`          | Create a production build                              |
+| `npm run build:check`    | Run the TypeScript build and create a production build |
+| `npm run type:check`     | Run TypeScript without emitting files                  |
+| `npm run lint`           | Check the source with ESLint                           |
+| `npm run lint:fix`       | Apply ESLint fixes                                     |
+| `npm run format:check`   | Check Prettier and ESLint formatting                   |
+| `npm run format`         | Format files and apply ESLint fixes                    |
+| `npm run prettier`       | Format files with Prettier                             |
+| `npm run prettier:check` | Check Prettier formatting                              |
+| `npm run prune:check`    | Check for unused exported TypeScript symbols           |
+| `npm run test`           | Run the Vitest suite                                   |
+| `npm run preview`        | Preview the production build locally                   |
+
+## Project Structure
+
+```text
+src/
+  api/                 # React Query API mutations
+  components/          # Shared layout, navigation, footer, and UI components
+  constants/           # Portfolio content and section data
+  features/            # About, experience, expertise, and contact sections
+  routes/              # TanStack Router route definitions
+  app.tsx              # Main application composition
+  fonts.css            # Local font declarations
+  main.tsx             # Application providers and rendering entry point
+  theme.ts             # Chakra UI and semantic theme configuration
+
+public/
+  icons8-github-100.png
+  icons8-linkedin-100.png
+  __forms.html         # Netlify contact form detection
+```
+
+## Contact Form
+
+The contact form submits to Netlify Forms through `public/__forms.html`.
+
+## Deployment
+
+The repository is configured as a Vite application and is currently deployed on Netlify.
+
+## Continuous Integration
+
+GitHub Actions run build, formatting, type-checking, unit-test, and unused-export checks for pull requests targeting `main` or `develop`.
+
+The workflow configuration is in `.github/workflows/code-check.yml`.
