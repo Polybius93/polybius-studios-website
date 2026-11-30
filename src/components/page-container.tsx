@@ -10,15 +10,7 @@ export const PageContainer = ({ children }: { children: React.ReactNode }) => {
       <CodeBackdrop variant="large" />
       <CodeBackdrop variant="medium" />
       <CodeBackdrop variant="small" />
-      <VStack
-        gap="12"
-        pb="12.5%"
-        position="relative"
-        pt="2.5%"
-        px="5%"
-        w="100%"
-        zIndex="1"
-      >
+      <VStack gap="8" p="8" position="relative" w="100%" zIndex="1">
         <GradientBorder />
         {children}
       </VStack>
