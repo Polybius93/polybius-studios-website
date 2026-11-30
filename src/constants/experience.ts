@@ -1,4 +1,4 @@
-export const JOB_COLLECTION = [
+export const EXPERIENCE_COLLECTION = [
   {
     company: "Lufthansa Systems",
     date: "2025 - Present",
