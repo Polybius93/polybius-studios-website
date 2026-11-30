@@ -2,25 +2,25 @@ import { Grid, Text } from "@chakra-ui/react";
 
 import { SectionContainer } from "@/components/section-container";
 import { SectionHeader } from "@/components/section-header";
-import { TECHNOLOGY_COLLECTION } from "@/constants/technology-collection";
+import { EXPERTISE_COLLECTION } from "@/constants/expertise";
 
-export const TechnicalExpertise = () => {
+export const Expertise = () => {
   return (
-    <SectionContainer id="technical-expertise">
+    <SectionContainer id="expertise">
       <Grid
         fontFamily="DOS"
         fontSize="md"
         gap="4"
         justifySelf="flex-end"
-        templateColumns="repeat(4, 1fr)"
+        templateColumns="repeat(2, 1fr)"
       >
-        {TECHNOLOGY_COLLECTION.map((tech) => (
+        {EXPERTISE_COLLECTION.map((tech) => (
           <Text key={tech} textAlign="right">
             {tech}
           </Text>
         ))}
       </Grid>
-      <SectionHeader align="left" title="technical expertise" />
+      <SectionHeader align="left" title="expertise" />
     </SectionContainer>
   );
 };

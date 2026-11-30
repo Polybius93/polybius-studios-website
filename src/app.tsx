@@ -3,7 +3,7 @@ import { PageContainer } from "./components/page-container";
 import { About } from "./features/about";
 import { Contact } from "./features/contact";
 import { Experience } from "./features/experience/experience";
-import { TechnicalExpertise } from "./features/technical-expertise";
+import { Expertise } from "./features/expertise";
 
 function App() {
   return (
@@ -11,7 +11,7 @@ function App() {
       <NavigationBar />
       <About />
       <Experience />
-      <TechnicalExpertise />
+      <Expertise />
       <Contact />
     </PageContainer>
   );

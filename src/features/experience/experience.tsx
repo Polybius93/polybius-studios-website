@@ -2,7 +2,7 @@ import { VStack } from "@chakra-ui/react";
 
 import { SectionContainer } from "@/components/section-container";
 import { SectionHeader } from "@/components/section-header";
-import { JOB_COLLECTION } from "@/constants/job-collection";
+import { EXPERIENCE_COLLECTION } from "@/constants/experience";
 
 import { Job } from "./components/job";
 
@@ -11,13 +11,13 @@ export const Experience = () => {
     <SectionContainer id="experience">
       <SectionHeader align="right" title="experience" />
       <VStack align="flex-start" gap="8" w="100%">
-        {JOB_COLLECTION.map((job) => (
+        {EXPERIENCE_COLLECTION.map((experience) => (
           <Job
-            company={job.company}
-            date={job.date}
-            description={job.description}
-            key={job.company + job.title + job.description}
-            title={job.title}
+            company={experience.company}
+            date={experience.date}
+            description={experience.description}
+            key={experience.company + experience.title + experience.description}
+            title={experience.title}
           />
         ))}
       </VStack>
