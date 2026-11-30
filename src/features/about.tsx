@@ -2,7 +2,7 @@ import { Image, Text, VStack } from "@chakra-ui/react";
 
 import { SectionContainer } from "@/components/section-container";
 import { SectionHeader } from "@/components/section-header";
-import { ABOUT_CONTENT_PARAGRAPH_COLLECTION } from "@/constants/about-content";
+import { ABOUT_CONTENT_PARAGRAPH_COLLECTION } from "@/constants/about";
 
 export const About = () => {
   return (

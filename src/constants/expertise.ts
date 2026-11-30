@@ -26,7 +26,7 @@ export const EXPERTISE_COLLECTION = [
   "Netlify",
   "Heroku",
   // Web3
-  "Smart Contracts",
+  "Bitcoin",
   "Cryptography",
   "Ethereum",
   "XRPL",
