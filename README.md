@@ -42,21 +42,21 @@ npm run preview
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build |
-| `npm run build:check` | Run the TypeScript build and create a production build |
-| `npm run type:check` | Run TypeScript without emitting files |
-| `npm run lint` | Check the source with ESLint |
-| `npm run lint:fix` | Apply ESLint fixes |
-| `npm run format:check` | Check Prettier and ESLint formatting |
-| `npm run format` | Format files and apply ESLint fixes |
-| `npm run prettier` | Format files with Prettier |
-| `npm run prettier:check` | Check Prettier formatting |
-| `npm run prune:check` | Check for unused exported TypeScript symbols |
-| `npm run test` | Run the Vitest suite |
-| `npm run preview` | Preview the production build locally |
+| Command                  | Description                                            |
+| ------------------------ | ------------------------------------------------------ |
+| `npm run dev`            | Start the Vite development server                      |
+| `npm run build`          | Create a production build                              |
+| `npm run build:check`    | Run the TypeScript build and create a production build |
+| `npm run type:check`     | Run TypeScript without emitting files                  |
+| `npm run lint`           | Check the source with ESLint                           |
+| `npm run lint:fix`       | Apply ESLint fixes                                     |
+| `npm run format:check`   | Check Prettier and ESLint formatting                   |
+| `npm run format`         | Format files and apply ESLint fixes                    |
+| `npm run prettier`       | Format files with Prettier                             |
+| `npm run prettier:check` | Check Prettier formatting                              |
+| `npm run prune:check`    | Check for unused exported TypeScript symbols           |
+| `npm run test`           | Run the Vitest suite                                   |
+| `npm run preview`        | Preview the production build locally                   |
 
 ## Project Structure
 
