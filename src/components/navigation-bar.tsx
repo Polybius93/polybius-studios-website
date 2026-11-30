@@ -12,10 +12,10 @@ import { Link } from "@tanstack/react-router";
 import { useTheme } from "next-themes";
 import { FiMenu } from "react-icons/fi";
 
-const navigationItems = [
+const navigationItemCollection = [
   { id: "about", label: "/about" },
   { id: "experience", label: "/experience" },
-  { id: "technical-expertise", label: "/tech_stack" },
+  { id: "expertise", label: "/expertise" },
   { id: "contact", label: "/contact" },
 ] as const;
 
@@ -52,7 +52,7 @@ export const NavigationBar = () => {
             <Portal>
               <Menu.Positioner>
                 <Menu.Content>
-                  {navigationItems.map(({ id, label }) => (
+                  {navigationItemCollection.map(({ id, label }) => (
                     <Menu.Item asChild key={id} value={id}>
                       <Link
                         hash={id}
@@ -73,7 +73,7 @@ export const NavigationBar = () => {
           flexWrap="nowrap"
           gap="12px"
         >
-          {navigationItems.map(({ id, label }) => (
+          {navigationItemCollection.map(({ id, label }) => (
             <Button asChild key={id} size="sm" variant="ghost">
               <Link
                 hash={id}
