@@ -1,3 +1,4 @@
+import { Footer } from "./components/footer";
 import { NavigationBar } from "./components/navigation-bar";
 import { PageContainer } from "./components/page-container";
 import { About } from "./features/about";
@@ -13,6 +14,7 @@ function App() {
       <Experience />
       <Expertise />
       <Contact />
+      <Footer />
     </PageContainer>
   );
 }
